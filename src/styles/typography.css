@@ -1,0 +1,346 @@
+/* styles/typography.css */
+
+/* Import des polices Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+/* Reset typographique */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Variables de typographie */
+:root {
+  /* Échelle typographique modulaire */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+  --text-6xl: 3.75rem;    /* 60px */
+  --text-7xl: 4.5rem;     /* 72px */
+  --text-8xl: 6rem;       /* 96px */
+  --text-9xl: 8rem;       /* 128px */
+
+  /* Hauteurs de ligne */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Lettrages */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  /* Font families */
+  --font-display: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Cormorant Garamond', 'Palatino', 'Book Antiqua', serif;
+}
+
+/* Classes utilitaires typographiques */
+.text-display {
+  font-family: var(--font-display);
+  font-feature-settings: "salt", "ss01", "ss02", "kern";
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-feature-settings: "calt", "ccmp", "kern";
+  letter-spacing: var(--tracking-normal);
+}
+
+.text-accent {
+  font-family: var(--font-accent);
+  font-feature-settings: "dlig", "liga", "kern";
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Styles hiérarchiques */
+.h1 {
+  font-size: var(--text-6xl);
+  line-height: var(--leading-tight);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tighter);
+}
+
+.h2 {
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+.h3 {
+  font-size: var(--text-4xl);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+.h4 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-snug);
+  font-weight: 500;
+  letter-spacing: var(--tracking-normal);
+}
+
+.h5 {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-normal);
+  font-weight: 500;
+  letter-spacing: var(--tracking-normal);
+}
+
+.h6 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-normal);
+  font-weight: 400;
+  letter-spacing: var(--tracking-normal);
+}
+
+/* Styles de paragraphe */
+.paragraph-lg {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  font-weight: 300;
+}
+
+.paragraph {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  font-weight: 300;
+}
+
+.paragraph-sm {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  font-weight: 300;
+}
+
+.paragraph-xs {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  font-weight: 300;
+}
+
+/* Styles spéciaux */
+.text-overline {
+  font-size: var(--text-xs);
+  line-height: var(--leading-none);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.text-caption {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.text-quote {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-loose);
+  font-weight: 300;
+  font-style: italic;
+  quotes: "«" "»" "‹" "›";
+}
+
+.text-quote::before {
+  content: open-quote;
+}
+
+.text-quote::after {
+  content: close-quote;
+}
+
+/* Effets typographiques */
+.text-shadow-sm {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-md {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 15px 30px rgba(0, 0, 0, 0.11), 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.text-shadow-gold {
+  text-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 60px rgba(212, 175, 55, 0.2),
+    0 0 90px rgba(212, 175, 55, 0.1);
+}
+
+.text-glow {
+  animation: text-glow 3s ease-in-out infinite alternate;
+}
+
+/* Dégradés textuels */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #F7E7CE 50%, #D4AF37 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: text-shimmer 3s ease-in-out infinite;
+}
+
+.text-gradient-secondary {
+  background: linear-gradient(135deg, #8B7355 0%, #F7E7CE 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #FFFFF0 0%, #F7E7CE 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations typographiques */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes text-glow {
+  0% {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  }
+  100% {
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.4);
+  }
+}
+
+@keyframes fade-in-up-text {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Classes d'animation */
+.animate-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter 4s steps(40) 1s 1 normal both;
+}
+
+.animate-fade-in-up-text {
+  animation: fade-in-up-text 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Responsive typographie */
+@media (max-width: 768px) {
+  :root {
+    --text-xs: 0.6875rem;   /* 11px */
+    --text-sm: 0.75rem;     /* 12px */
+    --text-base: 0.875rem;  /* 14px */
+    --text-lg: 1rem;        /* 16px */
+    --text-xl: 1.125rem;    /* 18px */
+    --text-2xl: 1.25rem;    /* 20px */
+    --text-3xl: 1.5rem;     /* 24px */
+    --text-4xl: 1.875rem;   /* 30px */
+    --text-5xl: 2.25rem;    /* 36px */
+    --text-6xl: 2.5rem;     /* 40px */
+    --text-7xl: 3rem;       /* 48px */
+    --text-8xl: 3.5rem;     /* 56px */
+    --text-9xl: 4rem;       /* 64px */
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --text-xs: 0.8125rem;   /* 13px */
+    --text-sm: 0.9375rem;   /* 15px */
+    --text-base: 1.0625rem; /* 17px */
+    --text-lg: 1.1875rem;   /* 19px */
+    --text-xl: 1.3125rem;   /* 21px */
+    --text-2xl: 1.5rem;     /* 24px */
+    --text-3xl: 1.875rem;   /* 30px */
+    --text-4xl: 2.25rem;    /* 36px */
+    --text-5xl: 3rem;       /* 48px */
+    --text-6xl: 3.75rem;    /* 60px */
+    --text-7xl: 4.5rem;     /* 72px */
+    --text-8xl: 6rem;       /* 96px */
+    --text-9xl: 8rem;       /* 128px */
+  }
+}
+
+/* Optimisations pour la performance */
+.text-optimized {
+  font-display: swap;
+  font-optical-sizing: auto;
+}
+
+/* Support des ligatures */
+.ligatures {
+  font-variant-ligatures: common-ligatures discretionary-ligatures historical-ligatures;
+}
+
+/* Support des petites majuscules */
+.small-caps {
+  font-variant-caps: small-caps;
+}
+
+/* Styles pour les nombres */
+.tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Amélioration de la lisibilité */
+.enhanced-readability {
+  text-wrap: pretty;
+  hyphens: auto;
+  hanging-punctuation: first allow-end last;
+}
+
+/* Surbrillance de sélection */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #FFFFFF;
+}

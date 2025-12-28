@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <!-- Métadonnées essentielles -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- Métadonnées pour le référencement -->
+    <meta name="description" content="Boutique e-commerce de luxe Élégance Louky - Créations exclusives de haute joaillerie, maroquinerie et accessoires d'exception. Découvrez des pièces uniques créées avec passion par nos artisans.">
+    <meta name="keywords" content="luxe, bijoux, montres, sacs, haute joaillerie, élégance, exclusif, création française, artisanat">
+    <meta name="author" content="Élégance Louky">
+    
+    <!-- Open Graph pour les réseaux sociaux -->
+    <meta property="og:title" content="Élégance Louky | Boutique de Luxe Exclusive">
+    <meta property="og:description" content="Découvrez des créations uniques de haute joaillerie et maroquinerie signées Élégance Louky. Pièces exclusives numérotées.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://elegance-louky.com">
+    <meta property="og:image" content="/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Élégance Louky - Boutique de Luxe">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Élégance Louky">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Élégance Louky | Boutique de Luxe Exclusive">
+    <meta name="twitter:description" content="Découvrez des créations uniques de haute joaillerie et maroquinerie signées Élégance Louky.">
+    <meta name="twitter:image" content="/social-preview.jpg">
+    <meta name="twitter:creator" content="@elegance_louky">
+    
+    <!-- PWA / Web App -->
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Élégance Louky">
+    <meta name="application-name" content="Élégance Louky">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Favicon moderne -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <!-- Préchargement des ressources critiques -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" as="style">
+    <link rel="preload" as="image" href="/hero-background.jpg" imagesrcset="/hero-background-400.jpg 400w, /hero-background-800.jpg 800w, /hero-background-1200.jpg 1200w">
+    
+    <!-- Préconnexion aux CDNs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    
+    <!-- Fonts optimisées -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS critique (inlined pour la performance) -->
+    <style>
+      /* Critical CSS - minimal pour le premier rendu */
+      :root {
+        --gold: #D4AF37;
+        --champagne: #F7E7CE;
+        --noir: #0A0A0A;
+        --blanc: #FAFAFA;
+        --taupe: #8B7355;
+        --ivoire: #FFFFF0;
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #0A0A0A;
+        color: #FAFAFA;
+        overflow-x: hidden;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Loading state initial */
+      .app-loading {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.3s ease-out;
+      }
+      
+      .loading-spinner {
+        width: 60px;
+        height: 60px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-top-color: var(--gold);
+        border-radius: 50%;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Masquer la barre de défilement pendant le chargement */
+      body.loading {
+        overflow: hidden;
+      }
+    </style>
+    
+    <title>Élégance Louky | Boutique de Luxe Exclusive - Haute Joaillerie & Maroquinerie</title>
+    
+    <!-- Structured Data pour le SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Élégance Louky",
+      "description": "Boutique de luxe spécialisée dans la haute joaillerie, la maroquinerie et les accessoires d'exception",
+      "url": "https://elegance-louky.com",
+      "logo": "https://elegance-louky.com/logo.svg",
+      "image": "https://elegance-louky.com/social-preview.jpg",
+      "telephone": "+237 694 666 740",
+      "email": "contact@elegance-louky.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Avenue des Champs-Élysées",
+        "addressLocality": "Paris",
+        "postalCode": "75008",
+        "addressCountry": "FR"
+      },
+      "priceRange": "€€€€",
+      "openingHours": "Mo-Fr 10:00-19:00, Sa 10:00-18:00",
+      "sameAs": [
+        "https://instagram.com/elegance_louky",
+        "https://pinterest.com/elegance_louky",
+        "https://facebook.com/elegance.louky"
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Écran de chargement initial -->
+    <div class="app-loading" id="initial-loading">
+      <div class="loading-spinner"></div>
+      <p style="margin-top: 20px; color: var(--champagne); font-size: 14px;">
+        Chargement de l'expérience Élégance Louky...
+      </p>
+    </div>
+    
+    <!-- Point de montage React -->
+    <div id="root"></div>
+    
+    <!-- Script principal -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Script pour gérer l'écran de chargement -->
+    <script>
+      // Gestion de l'écran de chargement
+      document.addEventListener('DOMContentLoaded', () => {
+        // Masquer l'écran de charging quand l'app est prête
+        window.addEventListener('app-loaded', () => {
+          const loadingScreen = document.getElementById('initial-loading');
+          if (loadingScreen) {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => {
+              loadingScreen.style.display = 'none';
+              document.body.classList.remove('loading');
+            }, 300);
+          }
+        });
+        
+        // Afficher un message d'erreur si le chargement échoue
+        setTimeout(() => {
+          if (document.getElementById('initial-loading').style.display !== 'none') {
+            document.getElementById('initial-loading').innerHTML = `
+              <div style="text-align: center; color: var(--champagne);">
+                <p style="margin-bottom: 20px;">Le chargement prend plus de temps que prévu...</p>
+                <button onclick="window.location.reload()" style="
+                  background: var(--gold);
+                  color: black;
+                  border: none;
+                  padding: 10px 20px;
+                  border-radius: 20px;
+                  cursor: pointer;
+                  font-weight: bold;
+                ">Réessayer</button>
+              </div>
+            `;
+          }
+        }, 10000); // 10 secondes timeout
+      });
+      
+      // Service Worker pour PWA (optionnel)
+      if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(error => {
+            console.log('Service Worker registration failed:', error);
+          });
+        });
+      }
+      
+      // Préchargement des images importantes
+      window.addEventListener('load', () => {
+        const imagesToPreload = [
+          '/hero-background.jpg',
+          '/logo.svg',
+          '/product-showcase.jpg'
+        ];
+        
+        imagesToPreload.forEach(src => {
+          const img = new Image();
+          img.src = src;
+        });
+      });
+    </script>
+    
+    <!-- Analytics (optionnel, à configurer selon vos besoins) -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+  </body>
+</html>
